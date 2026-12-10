@@ -63,8 +63,7 @@ app.command('/onboard', async ({ ack, body, client }) => {
                 { text: { type: 'plain_text', text: 'Ambreen' }, value: 'U062V5XTB5X' },
                 { text: { type: 'plain_text', text: 'Eman' }, value: 'U062GKM4WAE' },
                 { text: { type: 'plain_text', text: 'Mahek' }, value: 'U062V57EC3B' },
-                { text: { type: 'plain_text', text: 'Mahum' }, value: 'U07CS5S55C1' },
-                { text: { type: 'plain_text', text: 'Sobia' }, value: 'U0BMA619H0B' }
+                { text: { type: 'plain_text', text: 'Mahum' }, value: 'U07CS5S55C1' }
               ]
             },
             label: { type: 'plain_text', text: "3. Who will be the employee’s assigned Team Leader?" }
