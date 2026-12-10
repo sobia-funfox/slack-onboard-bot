@@ -257,10 +257,50 @@ app.action('open_tl_modal', async ({ ack, body, client }) => {
             label: { type: 'plain_text', text: "What is the employee’s job title/designation?" }
           },
           {
-            type: 'input',
-            block_id: 'channels_block',
-            element: { type: 'plain_text_input', action_id: 'channels_input', placeholder: { type: 'plain_text', text: '#general, #dev-team' } },
-            label: { type: 'plain_text', text: "Which Slack channels should the employee be added to?" }
+  type: 'input',
+  block_id: 'channels_block',
+  element: {
+    type: 'multi_static_select',
+    action_id: 'channels_select',
+    placeholder: { type: 'plain_text', text: 'Select Slack channels...' },
+    options: [
+      { text: { type: 'plain_text', text: '#admin-processes' }, value: 'admin-processes' },
+      { text: { type: 'plain_text', text: '#attendance' }, value: 'attendance' },
+      { text: { type: 'plain_text', text: '#content' }, value: 'content' },
+      { text: { type: 'plain_text', text: '#feedback' }, value: 'feedback' },
+      { text: { type: 'plain_text', text: '#ff-ai-excellence' }, value: 'ff-ai-excellence' },
+      { text: { type: 'plain_text', text: '#fitness-challenge' }, value: 'fitness-challenge' },
+      { text: { type: 'plain_text', text: '#funfox-for-schools-naming-challenge' }, value: 'funfox-for-schools-naming-challenge' },
+      { text: { type: 'plain_text', text: '#funfox-marketing' }, value: 'funfox-marketing' },
+      { text: { type: 'plain_text', text: '#funfox-team-retreat' }, value: 'funfox-team-retreat' },
+      { text: { type: 'plain_text', text: '#general' }, value: 'general' },
+      { text: { type: 'plain_text', text: '#good-reads' }, value: 'good-reads' },
+      { text: { type: 'plain_text', text: '#gratitude' }, value: 'gratitude' },
+      { text: { type: 'plain_text', text: '#hr-branding-work' }, value: 'hr-branding-work' },
+      { text: { type: 'plain_text', text: '#hrteam-updates' }, value: 'hrteam-updates' },
+      { text: { type: 'plain_text', text: '#just-for-fun' }, value: 'just-for-fun' },
+      { text: { type: 'plain_text', text: '#karachi-meetup' }, value: 'karachi-meetup' },
+      { text: { type: 'plain_text', text: '#lms-bugs' }, value: 'lms-bugs' },
+      { text: { type: 'plain_text', text: '#marketing' }, value: 'marketing' },
+      { text: { type: 'plain_text', text: '#naplan' }, value: 'naplan' },
+      { text: { type: 'plain_text', text: '#naplan-admin' }, value: 'naplan-admin' },
+      { text: { type: 'plain_text', text: '#naplan-testing-crew' }, value: 'naplan-testing-crew' },
+      { text: { type: 'plain_text', text: '#parent-comms' }, value: 'parent-comms' },
+      { text: { type: 'plain_text', text: '#readersclubcmaterial' }, value: 'readersclubcmaterial' },
+      { text: { type: 'plain_text', text: '#sales--marketing' }, value: 'sales--marketing' },
+      { text: { type: 'plain_text', text: '#social-media-content' }, value: 'social-media-content' },
+      { text: { type: 'plain_text', text: '#speakers-club' }, value: 'speakers-club' },
+      { text: { type: 'plain_text', text: '#special-prep-exams' }, value: 'special-prep-exams' },
+      { text: { type: 'plain_text', text: '#teacher-interview-assessments' }, value: 'teacher-interview-assessments' },
+      { text: { type: 'plain_text', text: '#teaching' }, value: 'teaching' },
+      { text: { type: 'plain_text', text: '#team-dinner-islamabad' }, value: 'team-dinner-islamabad' },
+      { text: { type: 'plain_text', text: '#tech' }, value: 'tech' },
+      { text: { type: 'plain_text', text: '#trialclasses' }, value: 'trialclasses' },
+      { text: { type: 'plain_text', text: '#writersclubmaterial' }, value: 'writersclubmaterial' },
+      { text: { type: 'plain_text', text: '#writing-comp-2026' }, value: 'writing-comp-2026' }
+    ]
+  },
+  label: { type: 'plain_text', text: "Which Slack channels should the employee be added to?" }
           },
           {
             type: 'input',
@@ -331,17 +371,22 @@ app.action('open_tl_modal', async ({ ack, body, client }) => {
 app.view('tl_onboard_modal', async ({ ack, body, view, client }) => {
   await ack();
   const recordId = view.private_metadata;
-  
+
   const title = view.state.values.title_block.title_input.value;
-  const channels = view.state.values.channels_block.channels_input.value;
+
+  const selectedChannelOptions = view.state.values.channels_block.channels_select.selected_options;
+  const channels = (selectedChannelOptions && selectedChannelOptions.length > 0)
+    ? selectedChannelOptions.map(opt => opt.text.text).join(', ')
+    : 'None';
+
   const joiningDate = view.state.values.joining_date_block.joining_date_input.selected_date;
   const joiningTime = view.state.values.joining_time_block.joining_time_input.selected_time;
-  
+
   const selectedSoftwareOptions = view.state.values.software_block.software_select.selected_options;
-  const software = (selectedSoftwareOptions && selectedSoftwareOptions.length > 0) 
-    ? selectedSoftwareOptions.map(opt => opt.text.text).join(', ') 
+  const software = (selectedSoftwareOptions && selectedSoftwareOptions.length > 0)
+    ? selectedSoftwareOptions.map(opt => opt.text.text).join(', ')
     : 'None';
-  
+    
   const otherSoftwareBlock = view.state.values.other_software_block.other_software_input;
   const otherSoftware = (otherSoftwareBlock && otherSoftwareBlock.value) ? otherSoftwareBlock.value : 'None';
 
