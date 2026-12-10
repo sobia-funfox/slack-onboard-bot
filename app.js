@@ -63,7 +63,8 @@ app.command('/onboard', async ({ ack, body, client }) => {
                 { text: { type: 'plain_text', text: 'Ambreen' }, value: 'U062V5XTB5X' },
                 { text: { type: 'plain_text', text: 'Eman' }, value: 'U062GKM4WAE' },
                 { text: { type: 'plain_text', text: 'Mahek' }, value: 'U062V57EC3B' },
-                { text: { type: 'plain_text', text: 'Mahum' }, value: 'U07CS5S55C1' }
+                { text: { type: 'plain_text', text: 'Mahum' }, value: 'U07CS5S55C1' },
+                { text: { type: 'plain_text', text: 'Sobia' }, value: 'U0BMA619H0B' }
               ]
             },
             label: { type: 'plain_text', text: "3. Who will be the employee’s assigned Team Leader?" }
@@ -386,7 +387,7 @@ app.view('tl_onboard_modal', async ({ ack, body, view, client }) => {
   const software = (selectedSoftwareOptions && selectedSoftwareOptions.length > 0)
     ? selectedSoftwareOptions.map(opt => opt.text.text).join(', ')
     : 'None';
-    
+
   const otherSoftwareBlock = view.state.values.other_software_block.other_software_input;
   const otherSoftware = (otherSoftwareBlock && otherSoftwareBlock.value) ? otherSoftwareBlock.value : 'None';
 
