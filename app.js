@@ -1,4 +1,5 @@
 const { App } = require('@slack/bolt');
+const axios = require('axios');
 require('dotenv').config();
 const cron = require('node-cron');
 
@@ -63,7 +64,8 @@ app.command('/onboard', async ({ ack, body, client }) => {
                 { text: { type: 'plain_text', text: 'Ambreen' }, value: 'U062V5XTB5X' },
                 { text: { type: 'plain_text', text: 'Eman' }, value: 'U062GKM4WAE' },
                 { text: { type: 'plain_text', text: 'Mahek' }, value: 'U062V57EC3B' },
-                { text: { type: 'plain_text', text: 'Mahum' }, value: 'U07CS5S55C1' }
+                { text: { type: 'plain_text', text: 'Mahum' }, value: 'U07CS5S55C1' },
+                { text: { type: 'plain_text', text: 'Sobia' }, value: 'U0BMA619H0B' }
               ]
             },
             label: { type: 'plain_text', text: "3. Who will be the employee’s assigned Team Leader?" }
@@ -257,50 +259,50 @@ app.action('open_tl_modal', async ({ ack, body, client }) => {
             label: { type: 'plain_text', text: "What is the employee’s job title/designation?" }
           },
           {
-  type: 'input',
-  block_id: 'channels_block',
-  element: {
-    type: 'multi_static_select',
-    action_id: 'channels_select',
-    placeholder: { type: 'plain_text', text: 'Select Slack channels...' },
-    options: [
-      { text: { type: 'plain_text', text: '#admin-processes' }, value: 'admin-processes' },
-      { text: { type: 'plain_text', text: '#attendance' }, value: 'attendance' },
-      { text: { type: 'plain_text', text: '#content' }, value: 'content' },
-      { text: { type: 'plain_text', text: '#feedback' }, value: 'feedback' },
-      { text: { type: 'plain_text', text: '#ff-ai-excellence' }, value: 'ff-ai-excellence' },
-      { text: { type: 'plain_text', text: '#fitness-challenge' }, value: 'fitness-challenge' },
-      { text: { type: 'plain_text', text: '#funfox-for-schools-naming-challenge' }, value: 'funfox-for-schools-naming-challenge' },
-      { text: { type: 'plain_text', text: '#funfox-marketing' }, value: 'funfox-marketing' },
-      { text: { type: 'plain_text', text: '#funfox-team-retreat' }, value: 'funfox-team-retreat' },
-      { text: { type: 'plain_text', text: '#general' }, value: 'general' },
-      { text: { type: 'plain_text', text: '#good-reads' }, value: 'good-reads' },
-      { text: { type: 'plain_text', text: '#gratitude' }, value: 'gratitude' },
-      { text: { type: 'plain_text', text: '#hr-branding-work' }, value: 'hr-branding-work' },
-      { text: { type: 'plain_text', text: '#hrteam-updates' }, value: 'hrteam-updates' },
-      { text: { type: 'plain_text', text: '#just-for-fun' }, value: 'just-for-fun' },
-      { text: { type: 'plain_text', text: '#karachi-meetup' }, value: 'karachi-meetup' },
-      { text: { type: 'plain_text', text: '#lms-bugs' }, value: 'lms-bugs' },
-      { text: { type: 'plain_text', text: '#marketing' }, value: 'marketing' },
-      { text: { type: 'plain_text', text: '#naplan' }, value: 'naplan' },
-      { text: { type: 'plain_text', text: '#naplan-admin' }, value: 'naplan-admin' },
-      { text: { type: 'plain_text', text: '#naplan-testing-crew' }, value: 'naplan-testing-crew' },
-      { text: { type: 'plain_text', text: '#parent-comms' }, value: 'parent-comms' },
-      { text: { type: 'plain_text', text: '#readersclubcmaterial' }, value: 'readersclubcmaterial' },
-      { text: { type: 'plain_text', text: '#sales--marketing' }, value: 'sales--marketing' },
-      { text: { type: 'plain_text', text: '#social-media-content' }, value: 'social-media-content' },
-      { text: { type: 'plain_text', text: '#speakers-club' }, value: 'speakers-club' },
-      { text: { type: 'plain_text', text: '#special-prep-exams' }, value: 'special-prep-exams' },
-      { text: { type: 'plain_text', text: '#teacher-interview-assessments' }, value: 'teacher-interview-assessments' },
-      { text: { type: 'plain_text', text: '#teaching' }, value: 'teaching' },
-      { text: { type: 'plain_text', text: '#team-dinner-islamabad' }, value: 'team-dinner-islamabad' },
-      { text: { type: 'plain_text', text: '#tech' }, value: 'tech' },
-      { text: { type: 'plain_text', text: '#trialclasses' }, value: 'trialclasses' },
-      { text: { type: 'plain_text', text: '#writersclubmaterial' }, value: 'writersclubmaterial' },
-      { text: { type: 'plain_text', text: '#writing-comp-2026' }, value: 'writing-comp-2026' }
-    ]
-  },
-  label: { type: 'plain_text', text: "Which Slack channels should the employee be added to?" }
+            type: 'input',
+            block_id: 'channels_block',
+            element: {
+              type: 'multi_static_select',
+              action_id: 'channels_select',
+              placeholder: { type: 'plain_text', text: 'Select Slack channels...' },
+              options: [
+                { text: { type: 'plain_text', text: '#admin-processes' }, value: 'admin-processes' },
+                { text: { type: 'plain_text', text: '#attendance' }, value: 'attendance' },
+                { text: { type: 'plain_text', text: '#content' }, value: 'content' },
+                { text: { type: 'plain_text', text: '#feedback' }, value: 'feedback' },
+                { text: { type: 'plain_text', text: '#ff-ai-excellence' }, value: 'ff-ai-excellence' },
+                { text: { type: 'plain_text', text: '#fitness-challenge' }, value: 'fitness-challenge' },
+                { text: { type: 'plain_text', text: '#funfox-for-schools-naming-challenge' }, value: 'funfox-for-schools-naming-challenge' },
+                { text: { type: 'plain_text', text: '#funfox-marketing' }, value: 'funfox-marketing' },
+                { text: { type: 'plain_text', text: '#funfox-team-retreat' }, value: 'funfox-team-retreat' },
+                { text: { type: 'plain_text', text: '#general' }, value: 'general' },
+                { text: { type: 'plain_text', text: '#good-reads' }, value: 'good-reads' },
+                { text: { type: 'plain_text', text: '#gratitude' }, value: 'gratitude' },
+                { text: { type: 'plain_text', text: '#hr-branding-work' }, value: 'hr-branding-work' },
+                { text: { type: 'plain_text', text: '#hrteam-updates' }, value: 'hrteam-updates' },
+                { text: { type: 'plain_text', text: '#just-for-fun' }, value: 'just-for-fun' },
+                { text: { type: 'plain_text', text: '#karachi-meetup' }, value: 'karachi-meetup' },
+                { text: { type: 'plain_text', text: '#lms-bugs' }, value: 'lms-bugs' },
+                { text: { type: 'plain_text', text: '#marketing' }, value: 'marketing' },
+                { text: { type: 'plain_text', text: '#naplan' }, value: 'naplan' },
+                { text: { type: 'plain_text', text: '#naplan-admin' }, value: 'naplan-admin' },
+                { text: { type: 'plain_text', text: '#naplan-testing-crew' }, value: 'naplan-testing-crew' },
+                { text: { type: 'plain_text', text: '#parent-comms' }, value: 'parent-comms' },
+                { text: { type: 'plain_text', text: '#readersclubcmaterial' }, value: 'readersclubcmaterial' },
+                { text: { type: 'plain_text', text: '#sales--marketing' }, value: 'sales--marketing' },
+                { text: { type: 'plain_text', text: '#social-media-content' }, value: 'social-media-content' },
+                { text: { type: 'plain_text', text: '#speakers-club' }, value: 'speakers-club' },
+                { text: { type: 'plain_text', text: '#special-prep-exams' }, value: 'special-prep-exams' },
+                { text: { type: 'plain_text', text: '#teacher-interview-assessments' }, value: 'teacher-interview-assessments' },
+                { text: { type: 'plain_text', text: '#teaching' }, value: 'teaching' },
+                { text: { type: 'plain_text', text: '#team-dinner-islamabad' }, value: 'team-dinner-islamabad' },
+                { text: { type: 'plain_text', text: '#tech' }, value: 'tech' },
+                { text: { type: 'plain_text', text: '#trialclasses' }, value: 'trialclasses' },
+                { text: { type: 'plain_text', text: '#writersclubmaterial' }, value: 'writersclubmaterial' },
+                { text: { type: 'plain_text', text: '#writing-comp-2026' }, value: 'writing-comp-2026' }
+              ]
+            },
+            label: { type: 'plain_text', text: "Which Slack channels should the employee be added to?" }
           },
           {
             type: 'input',
@@ -367,7 +369,7 @@ app.action('open_tl_modal', async ({ ack, body, client }) => {
   }
 });
 
-// 5. Team Lead Submission & Final HR Summary Alert
+// 5. Team Lead Submission, Google Sheet Sync & Final HR Summary Alert
 app.view('tl_onboard_modal', async ({ ack, body, view, client }) => {
   await ack();
   const recordId = view.private_metadata;
@@ -404,6 +406,31 @@ app.view('tl_onboard_modal', async ({ ack, body, view, client }) => {
     onboardingDB[recordId].status = 'COMPLETED';
 
     const record = onboardingDB[recordId];
+
+    if (process.env.GOOGLE_SHEET_WEBHOOK_URL) {
+      try {
+        await axios.post(process.env.GOOGLE_SHEET_WEBHOOK_URL, {
+          sheetName: 'Onboarding_Buddy_Data',
+          recordId,
+          fullName: record.fullName,
+          dept: record.dept,
+          title: record.title,
+          teamLeadId: record.teamLeadId,
+          teamLeadName: record.teamLeadName,
+          hrUserId: record.hrUserId,
+          joiningDate: record.joiningDate,
+          joiningTime: record.joiningTime,
+          channels: record.channels,
+          software: record.software,
+          otherSoftware: record.otherSoftware,
+          docLinks: record.docLinks,
+          status: record.status
+        });
+        console.log(`Saved onboarding data to Google Sheet for: ${record.fullName}`);
+      } catch (sheetErr) {
+        console.error('Error saving onboarding data to Google Sheet:', sheetErr.message);
+      }
+    }
 
     try {
       await client.chat.postMessage({
