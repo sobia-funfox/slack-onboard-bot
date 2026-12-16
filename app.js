@@ -452,7 +452,18 @@ app.view('tl_onboard_modal', async ({ ack, body, view, client }) => {
   }
 });
 
+const http = require('http');
+
 (async () => {
   await app.start();
   console.log('⚡️ Slack Onboarding App is running in Production Mode!');
+
+  const PORT = process.env.PORT || 3000;
+  http.createServer((req, res) => {
+    res.writeHead(200, { 'Content-Type': 'text/plain' });
+    res.end('Onboarding Bot is Alive!');
+  }).listen(PORT, () => {
+    console.log(`Health check server listening on port ${PORT}`);
+  });
 })();
+
